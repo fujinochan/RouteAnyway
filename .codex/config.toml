@@ -1,0 +1,17 @@
+# Project-scoped Codex configuration for RouteAnyway.
+# Codex loads this file for trusted local checkouts.
+
+[mcp_servers.routeanyway]
+command = "node"
+args = ["dist/mcp/stdio.js"]
+env = { ROUTEANYWAY_CONFIG = "routeanyway.config.example.json" }
+startup_timeout_sec = 10
+tool_timeout_sec = 60
+enabled = true
+enabled_tools = [
+  "estimate_task",
+  "route_task",
+  "get_routing_policy",
+  "get_execution_metrics"
+]
+default_tools_approval_mode = "auto"

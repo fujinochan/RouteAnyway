@@ -1,0 +1,28 @@
+{
+  "defaultOffloadProvider": "openai",
+  "providers": {
+    "openai": {
+      "kind": "openai-compatible",
+      "baseUrl": "https://api.openai.com/v1",
+      "apiKeyEnv": "OPENAI_API_KEY",
+      "model": "gpt-5.6-luna"
+    },
+    "xai": {
+      "kind": "openai-compatible",
+      "baseUrl": "https://api.x.ai/v1",
+      "apiKeyEnv": "XAI_API_KEY",
+      "model": "grok-4.5"
+    }
+  },
+  "routing": {
+    "frontierOnlyTaskTypes": ["architecture", "security", "public-api", "dependency"],
+    "offloadTaskTypes": [
+      "test-generation",
+      "documentation",
+      "summarization",
+      "boilerplate",
+      "mechanical-refactor"
+    ],
+    "maxEstimatedCostUsd": 1
+  }
+}
